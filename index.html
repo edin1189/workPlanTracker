@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Plan Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calendar-alt"></i> Work Plan Tracker</h1>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <div class="app-container">
+            <!-- Navigation -->
+            <nav class="sidebar">
+                <ul>
+                    <li class="active" data-tab="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                    <li data-tab="shift-planner"><i class="fas fa-clock"></i> Daily Shift</li>
+                    <li data-tab="work-hours"><i class="fas fa-chart-bar"></i> Work Hours</li>
+                    <li data-tab="vacation"><i class="fas fa-umbrella-beach"></i> Vacation</li>
+                    <li data-tab="sick-leave"><i class="fas fa-heartbeat"></i> Sick Leave</li>
+                    <li data-tab="breaks"><i class="fas fa-coffee"></i> Breaks</li>
+                </ul>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="content">
+                <!-- Dashboard Tab -->
+                <div id="dashboard" class="tab-content active">
+                    <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                    <div class="summary-cards">
+                        <div class="card">
+                            <h3>Today's Hours</h3>
+                            <p id="todayHours">0</p>
+                        </div>
+                        <div class="card">
+                            <h3>Weekly Total</h3>
+                            <p id="weeklyHours">0</p>
+                        </div>
+                        <div class="card">
+                            <h3>Vacation Days</h3>
+                            <p id="vacationDays">0</p>
+                        </div>
+                        <div class="card">
+                            <h3>Sick Days</h3>
+                            <p id="sickDays">0</p>
+                        </div>
+                    </div>
+                    <div class="upcoming">
+                        <h3>Upcoming Time Off</h3>
+                        <ul id="upcomingList"></ul>
+                    </div>
+                </div>
+
+                <!-- Daily Shift Tab -->
+                <div id="shift-planner" class="tab-content">
+                    <h2><i class="fas fa-clock"></i> Daily Shift Planner</h2>
+                    <div class="form-group">
+                        <label for="shiftDate">Date:</label>
+                        <input type="date" id="shiftDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="shiftStart">Start Time:</label>
+                        <input type="time" id="shiftStart">
+                    </div>
+                    <div class="form-group">
+                        <label for="shiftEnd">End Time:</label>
+                        <input type="time" id="shiftEnd">
+                    </div>
+                    <div class="form-group">
+                        <label for="shiftType">Shift Type:</label>
+                        <select id="shiftType">
+                            <option value="regular">Regular</option>
+                            <option value="overtime">Overtime</option>
+                            <option value="night">Night Shift</option>
+                            <option value="weekend">Weekend</option>
+                        </select>
+                    </div>
+                    <button id="saveShift" class="btn-primary"><i class="fas fa-save"></i> Save Shift</button>
+                    
+                    <div class="shifts-list">
+                        <h3>Saved Shifts</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Start</th>
+                                    <th>End</th>
+                                    <th>Hours</th>
+                                    <th>Type</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shiftsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Work Hours Tab -->
+                <div id="work-hours" class="tab-content">
+                    <h2><i class="fas fa-chart-bar"></i> Work Hours Tracker</h2>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <h3>This Week</h3>
+                            <p id="weekHours">0 hours</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>This Month</h3>
+                            <p id="monthHours">0 hours</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Overtime</h3>
+                            <p id="overtimeHours">0 hours</p>
+                        </div>
+                    </div>
+                    <canvas id="hoursChart"></canvas>
+                </div>
+
+                <!-- Vacation Tab -->
+                <div id="vacation" class="tab-content">
+                    <h2><i class="fas fa-umbrella-beach"></i> Vacation Tracker</h2>
+                    <div class="form-group">
+                        <label for="vacationStart">Start Date:</label>
+                        <input type="date" id="vacationStart">
+                    </div>
+                    <div class="form-group">
+                        <label for="vacationEnd">End Date:</label>
+                        <input type="date" id="vacationEnd">
+                    </div>
+                    <div class="form-group">
+                        <label for="vacationType">Type:</label>
+                        <select id="vacationType">
+                            <option value="paid">Paid Vacation</option>
+                            <option value="unpaid">Unpaid Leave</option>
+                            <option value="holiday">Public Holiday</option>
+                        </select>
+                    </div>
+                    <button id="saveVacation" class="btn-primary"><i class="fas fa-save"></i> Save Vacation</button>
+                    
+                    <div class="vacation-list">
+                        <h3>Planned Vacations</h3>
+                        <ul id="vacationList"></ul>
+                    </div>
+                </div>
+
+                <!-- Sick Leave Tab -->
+                <div id="sick-leave" class="tab-content">
+                    <h2><i class="fas fa-heartbeat"></i> Sick Leave Tracker</h2>
+                    <div class="form-group">
+                        <label for="sickDate">Date:</label>
+                        <input type="date" id="sickDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="sickDuration">Duration (days):</label>
+                        <input type="number" id="sickDuration" min="0.5" max="30" step="0.5" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="sickNotes">Notes:</label>
+                        <textarea id="sickNotes" rows="3" placeholder="Symptoms, doctor visit, etc."></textarea>
+                    </div>
+                    <button id="saveSickLeave" class="btn-primary"><i class="fas fa-save"></i> Save Sick Leave</button>
+                    
+                    <div class="sick-list">
+                        <h3>Sick Leave History</h3>
+                        <ul id="sickLeaveList"></ul>
+                    </div>
+                </div>
+
+                <!-- Breaks Tab -->
+                <div id="breaks" class="tab-content">
+                    <h2><i class="fas fa-coffee"></i> Break Tracker</h2>
+                    <div class="form-group">
+                        <label for="breakDate">Date:</label>
+                        <input type="date" id="breakDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="breakDuration">Duration (minutes):</label>
+                        <input type="number" id="breakDuration" min="5" max="120" value="15">
+                    </div>
+                    <div class="form-group">
+                        <label for="breakType">Break Type:</label>
+                        <select id="breakType">
+                            <option value="lunch">Lunch</option>
+                            <option value="coffee">Coffee Break</option>
+                            <option value="rest">Rest Break</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <button id="saveBreak" class="btn-primary"><i class="fas fa-save"></i> Save Break</button>
+                    
+                    <div class="break-list">
+                        <h3>Today's Breaks</h3>
+                        <ul id="breakList"></ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Work Plan Tracker &copy; <span id="currentYear"></span> | Data is saved locally in your browser</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
